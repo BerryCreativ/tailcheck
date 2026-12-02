@@ -4,6 +4,8 @@
 Coingecko onchain data, cross-checks it against Solana mainnet itself, and writes a fact memo in which every
 number cites the exact API call behind it. Point it at a watchlist and it re-checks on its own and reports what changed.
 
+Repo: https://github.com/BerryCreativ/tailcheck
+
 Built for **Long Tail: a Coingecko API Hackathon on Solana** (AI Agents track), Dec 1–15, 2026. All code is new work from Dec 2, 2026.
 
 > TailCheck states data and facts only. It does not give financial advice, make price predictions or recommend
@@ -14,17 +16,17 @@ Built for **Long Tail: a Coingecko API Hackathon on Solana** (AI Agents track), 
 Requires Python 3.10+ and nothing else (standard library only).
 
 ```bash
-git clone <repo-url> tailcheck && cd tailcheck
+git clone https://github.com/BerryCreativ/tailcheck.git && cd tailcheck
 python3 -m tailcheck check BONK              # memo printed + reports/bonk_DezXAZ.{md,json,html}
 python3 -m tailcheck watch watchlist.example.txt   # run twice to see the change report
 python3 -m tailcheck serve                   # web UI at http://127.0.0.1:8787
 python3 -m unittest discover -s tests -v     # tests
 ```
 
-With no `COINGECKO_API_KEY`, TailCheck runs in **mock mode**: it replays real Coingecko and Solana RPC
-responses recorded from the Coingecko API and Solana mainnet (dates in each fixture) (in `fixtures/`, each with its `recorded_at` time and source). The memo says
+With no `COINGECKO_API_KEY`, TailCheck runs in **mock mode**: it replays real CoinGecko and Solana RPC
+responses recorded from the CoinGecko API and Solana mainnet (in `fixtures/`, each with its `recorded_at` time and source). The memo says
 "mode mock" and every evidence row says "recorded response", so nothing recorded is passed off as live.
-Mock mode covers the mints in `watchlist.example.txt` (BONK, JUP and TOY, a pool that was minutes old when recorded).
+Mock mode covers the mints in `watchlist.example.txt` (BONK, JUP, and TOY — a pool that was minutes old when recorded). Tickers `BONK`, `JUP` and `TOY` are accepted as shortcuts for those mints.
 
 ## Live mode
 
@@ -108,7 +110,16 @@ verify Coingecko's security data. Set `SOLANA_RPC_KEY_FILE` to a Helius key file
 
 ## Screenshots
 
-_To add before publishing: 2–4 screenshots of the HTML report and watch output in docs/._
+HTML memos in mock mode, replayed from CoinGecko and Solana mainnet responses recorded on 2 Dec 2026. These are recorded figures, not a live quote.
+
+![JUP memo showing CONCENTRATION and TOP_HOLDER flags](docs/screenshot-jup-memo.png)
+
+![TOY memo showing THIN_LIQUIDITY and YOUNG_MARKET flags](docs/screenshot-toy-memo.png)
+
+![BONK memo with no policy flags crossed](docs/screenshot-bonk-memo.png)
+
+![Local web UI at http://127.0.0.1:8787](docs/screenshot-ui.png)
+
 
 If the public Solana RPC rate-limits `getTokenLargestAccounts`, TailCheck records the failure in the ledger and continues. Point `SOLANA_RPC_KEY_FILE` or `SOLANA_RPC_URL` at a key-backed RPC to include the onchain top-account facts.
 

@@ -13,8 +13,9 @@ HOME = """<!doctype html><meta charset=utf-8><title>TailCheck</title><style>{css
 <h1>TailCheck</h1><p class=sub>Grounded due-diligence memos for Solana tokens. Every number cites the API call behind it.
 Mode: <b>{mode}</b></p><form action="/check"><input name="mint" placeholder="Solana token mint address">
 <button>Check</button></form><p>Try: <a href="/check?mint=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK</a> ·
-<a href="/check?mint=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN">JUP</a>{extra}</p>
-<footer>{disc}<br>Data provided by <a href='https://www.coingecko.com/en/api'>CoinGecko</a>.</footer>"""
+<a href="/check?mint=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN">JUP</a> ·
+<a href="/check?mint=TOY">TOY</a>{extra}</p>
+<footer>{disc}<br>Data provided by <a href='https://www.coingecko.com/en/api'>CoinGecko</a>. On-chain data provided by <a href='https://www.geckoterminal.com'>GeckoTerminal</a>.</footer>"""
 
 
 def serve(settings, port=8787, extra_links=""):

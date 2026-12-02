@@ -17,6 +17,7 @@ from .transport import Transport
 SHORTCUTS = {
     "BONK": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
     "JUP": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+    "TOY": "GGXcYPgJsv6MdQNx56PUSY1pkBz3u3Y8ca8Qv8gHpump",
 }
 MINT_RE = re.compile(r"^[1-9A-HJ-NP-Za-km-z]{32,44}$")
 

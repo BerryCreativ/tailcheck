@@ -48,6 +48,13 @@ class MockRun(unittest.TestCase):
         with self.assertRaises(ValueError):
             Agent(mock_settings()).run("not-a-mint")
 
+    def test_toy_shortcut(self):
+        R = Agent(mock_settings()).run("TOY")
+        self.assertEqual(R.mint, "GGXcYPgJsv6MdQNx56PUSY1pkBz3u3Y8ca8Qv8gHpump")
+        codes = {c for c, _, _ in R.flags}
+        self.assertIn("THIN_LIQUIDITY", codes)
+        self.assertIn("YOUNG_MARKET", codes)
+
     def test_missing_fixture_degrades(self):
         R = Agent(mock_settings()).run("11111111111111111111111111111111")
         self.assertTrue(all(not e.ok for e in R.ledger.items))

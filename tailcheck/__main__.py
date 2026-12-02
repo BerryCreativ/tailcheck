@@ -5,18 +5,12 @@ import sys
 from pathlib import Path
 
 from . import config, render, watch
-from .agent import Agent
+from .agent import Agent, SHORTCUTS
 from .narrate import narrate
 from .transport import Transport
 
-DEMO_MINTS = {
-    "BONK": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
-    "JUP": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
-}
-
-
 def run_one(settings, mint, record=False):
-    R = Agent(settings, Transport(settings, record=record)).run(DEMO_MINTS.get(mint.upper(), mint))
+    R = Agent(settings, Transport(settings, record=record)).run(SHORTCUTS.get(mint.upper(), mint))
     narrate(R, settings)
     return R
 
@@ -34,7 +28,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(prog="tailcheck", description="Grounded due-diligence agent for Solana tokens (facts only, no advice).")
     p.add_argument("--mode", choices=["mock", "live", "public"], help="override mode (default: live if COINGECKO_API_KEY set, else mock)")
     sub = p.add_subparsers(dest="cmd", required=True)
-    c = sub.add_parser("check", help="write a memo for one mint (or BONK/JUP shortcuts)")
+    c = sub.add_parser("check", help="write a memo for one mint (or BONK/JUP/TOY shortcuts)")
     c.add_argument("mint")
     c.add_argument("--out", default="reports")
     c.add_argument("--format", choices=["md", "json"], default="md")
