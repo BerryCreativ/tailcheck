@@ -98,7 +98,7 @@ Coingecko onchain data (network `solana`) drives every memo:
 | `/onchain/networks/solana/tokens/{mint}/top_holders?holders=40` | (Analyst/pro) top wallets, share, labels. Official path, Solana max 40. |
 | `/onchain/networks/solana/tokens/{mint}/holders_chart?days=30` | (Analyst/pro) 30-day holder-count history. Official path. |
 
-Data is attributed in every output: "Data provided by CoinGecko", "On-chain data provided by GeckoTerminal".
+Data is attributed in every output: "Data provided by CoinGecko", "On-chain data provided by GeckoTerminal". HTML reports and the local UI show the official CoinGecko and GeckoTerminal combination marks (from the [Brand Kit](https://brand.coingecko.com/resources/brand-kit)), linked, at the 120px minimum screen width.
 
 ## How Solana is used
 

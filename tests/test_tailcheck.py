@@ -40,9 +40,21 @@ class MockRun(unittest.TestCase):
         s = mock_settings()
         R = Agent(s).run(BONK)
         narrate(R, s)
-        for txt in (render.to_markdown(R), render.to_html(R)):
+        md, page, web = render.to_markdown(R), render.to_html(R), render.to_html(R, form=True)
+        for txt in (md, page, web):
             self.assertIn("CoinGecko", txt)
             self.assertIn("does not give financial advice", txt)
+        self.assertIn("../docs/brand/CG-Lockup-2.svg", page)
+        self.assertIn("../docs/brand/GT-Lockup.svg", page)
+        self.assertIn("/docs/brand/CG-Lockup-2.svg", web)
+        self.assertIn("/docs/brand/GT-Lockup.svg", web)
+        self.assertIn("Data provided by", page)
+        self.assertIn("On-chain data provided by", page)
+        self.assertIn("width=\"120\"", page)
+        brand = Path(__file__).resolve().parents[1] / "docs" / "brand"
+        for name in ("CG-Lockup-2.svg", "GT-Lockup.svg"):
+            data = (brand / name).read_text(encoding="utf-8")
+            self.assertIn("<svg", data)
 
     def test_rejects_bad_mint(self):
         with self.assertRaises(ValueError):
