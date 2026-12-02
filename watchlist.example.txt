@@ -1,0 +1,4 @@
+# One Solana mint per line. Comments after #.
+DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263  # BONK
+JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN   # JUP
+GGXcYPgJsv6MdQNx56PUSY1pkBz3u3Y8ca8Qv8gHpump  # TOY (a pool minutes old when recorded)

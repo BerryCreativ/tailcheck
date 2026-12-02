@@ -1,0 +1,37 @@
+{
+ "kind": "rpc",
+ "request": "[\"getAccountInfo\", [\"JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN\", {\"encoding\": \"jsonParsed\"}]]",
+ "recorded_at": "2026-12-02T15:51:33Z",
+ "recorded_from": "Solana mainnet RPC",
+ "body": {
+  "jsonrpc": "2.0",
+  "result": {
+   "context": {
+    "apiVersion": "4.4.2",
+    "slot": 476625426
+   },
+   "value": {
+    "data": {
+     "parsed": {
+      "info": {
+       "decimals": 6,
+       "freezeAuthority": null,
+       "isInitialized": true,
+       "mintAuthority": null,
+       "supply": "6861485400283845"
+      },
+      "type": "mint"
+     },
+     "program": "spl-token",
+     "space": 82
+    },
+    "executable": false,
+    "lamports": 74282537543,
+    "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+    "rentEpoch": 18446744073709551615,
+    "space": 82
+   }
+  },
+  "id": 1
+ }
+}

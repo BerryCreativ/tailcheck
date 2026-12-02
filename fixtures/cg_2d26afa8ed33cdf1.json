@@ -1,0 +1,67 @@
+{
+ "kind": "cg",
+ "request": "/onchain/networks/solana/tokens/GGXcYPgJsv6MdQNx56PUSY1pkBz3u3Y8ca8Qv8gHpump/info",
+ "recorded_at": "2026-12-02T15:52:35Z",
+ "recorded_from": "Coingecko API (demo key, https://api.coingecko.com/api/v3)",
+ "body": {
+  "data": {
+   "id": "solana_GGXcYPgJsv6MdQNx56PUSY1pkBz3u3Y8ca8Qv8gHpump",
+   "type": "token",
+   "attributes": {
+    "address": "GGXcYPgJsv6MdQNx56PUSY1pkBz3u3Y8ca8Qv8gHpump",
+    "name": "Toycoin",
+    "symbol": "TOY",
+    "decimals": 6,
+    "image_url": "https://assets.geckoterminal.com/tk5i0w1mhro6a76qakwawal68cui",
+    "image": {
+     "thumb": "https://assets.geckoterminal.com/3jt500fme8rbtsbcn86rj29cim6u",
+     "small": "https://assets.geckoterminal.com/qs990yzpaa78g2hbopd0ydv8o53i",
+     "large": "https://assets.geckoterminal.com/tk5i0w1mhro6a76qakwawal68cui"
+    },
+    "banner_image_url": null,
+    "coingecko_coin_id": null,
+    "websites": [
+     "https://pump.fun"
+    ],
+    "discord_url": null,
+    "farcaster_url": null,
+    "zora_url": null,
+    "telegram_handle": null,
+    "twitter_handle": "WhiteHouse/status/2128152551778357418",
+    "description": "Deployed using https://j7tracker.io",
+    "gt_score": 21.818181818181817,
+    "gt_score_details": {
+     "pool": 28.571,
+     "transaction": 0.0,
+     "creation": 0.0,
+     "info": 60.0,
+     "holders": 31.25
+    },
+    "gt_verified": false,
+    "categories": [
+     "Pump Fun"
+    ],
+    "gt_category_ids": [
+     "pump-fun"
+    ],
+    "holders": {
+     "count": null,
+     "distribution_percentage": null,
+     "last_updated": "2026-12-02T15:48:01Z"
+    },
+    "mint_authority": "no",
+    "freeze_authority": "no",
+    "is_honeypot": "unknown",
+    "is_nsfw": false,
+    "developer_address": "3fDJoYeTDn4JKjjr2yYkYNF4RGGVpAHR3R5gkgws3td4",
+    "developer_holding_percentage": "0.0",
+    "launchpad_details": {
+     "graduation_percentage": 2.22,
+     "completed": false,
+     "completed_at": null,
+     "migrated_destination_pool_address": null
+    }
+   }
+  }
+ }
+}

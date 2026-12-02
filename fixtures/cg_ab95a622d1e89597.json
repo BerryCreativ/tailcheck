@@ -1,0 +1,52 @@
+{
+ "kind": "cg",
+ "request": "/onchain/networks/solana/pools/GcoXepuZnchj4WeGZ4fAxTWhRft2yT5DWpVCQgjRuLs2/trades",
+ "recorded_at": "2026-12-02T15:53:35Z",
+ "recorded_from": "Coingecko API (demo key, https://api.coingecko.com/api/v3)",
+ "body": {
+  "data": [
+   {
+    "id": "solana_476624152_2y5zQyZYQG393h84NLMg6FFLibkZn4QwWY483Nn28SvTzAsagdQ9sHqmoWCAtWVirsmkFKtwhkAEL1UHPGz5SD8u_0_1796226423",
+    "type": "trade",
+    "attributes": {
+     "block_number": 476624152,
+     "block_timestamp": "2026-12-02T15:46:58Z",
+     "tx_hash": "2y5zQyZYQG393h84NLMg6FFLibkZn4QwWY483Nn28SvTzAsagdQ9sHqmoWCAtWVirsmkFKtwhkAEL1UHPGz5SD8u",
+     "tx_from_address": "3fDJoYeTDn4JKjjr2yYkYNF4RGGVpAHR3R5gkgws3td4",
+     "kind": "sell",
+     "from_token_address": "GGXcYPgJsv6MdQNx56PUSY1pkBz3u3Y8ca8Qv8gHpump",
+     "to_token_address": "So11111111111111111111111111111111111111112",
+     "from_token_amount": "17590163.934426",
+     "to_token_amount": "0.499999999",
+     "price_from_in_usd": "0.00000204552470456501058964215533874065516400851266596952942719550332",
+     "price_to_in_usd": "71.962229914358174167786967705103547560159672874",
+     "price_from_in_currency_token": "0.0000000284249766439892",
+     "price_to_in_currency_token": "1.0",
+     "volume_in_usd": "35.98111488521684795639620931672898361977691346578703206890904080242654529432",
+     "is_anomalous": false
+    }
+   },
+   {
+    "id": "solana_476624125_4X85cUYgMY8S7uNQtN5wqE5a7wFai9hA7Hw7ibLMza6naqdktGkUYeA2MxU8GJUo3kVboUhRgk1f5fGXYQUykgvx_20_1796226415",
+    "type": "trade",
+    "attributes": {
+     "block_number": 476624125,
+     "block_timestamp": "2026-12-02T15:46:52Z",
+     "tx_hash": "4X85cUYgMY8S7uNQtN5wqE5a7wFai9hA7Hw7ibLMza6naqdktGkUYeA2MxU8GJUo3kVboUhRgk1f5fGXYQUykgvx",
+     "tx_from_address": "3fDJoYeTDn4JKjjr2yYkYNF4RGGVpAHR3R5gkgws3td4",
+     "kind": "buy",
+     "from_token_address": "So11111111111111111111111111111111111111112",
+     "to_token_address": "GGXcYPgJsv6MdQNx56PUSY1pkBz3u3Y8ca8Qv8gHpump",
+     "from_token_amount": "0.5",
+     "to_token_amount": "17590163.934426",
+     "price_from_in_usd": "71.962031699081973106917449948927698296757299178",
+     "price_to_in_usd": "0.00000204551907439145271623412277053462472302009910343832007263222692",
+     "price_from_in_currency_token": "1.0",
+     "price_to_in_currency_token": "0.0000000284249767008391",
+     "volume_in_usd": "35.981015849540986553458724974463849148378649589",
+     "is_anomalous": false
+    }
+   }
+  ]
+ }
+}

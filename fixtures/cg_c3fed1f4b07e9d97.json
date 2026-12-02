@@ -1,0 +1,109 @@
+{
+ "kind": "cg",
+ "request": "/onchain/networks/solana/tokens/GGXcYPgJsv6MdQNx56PUSY1pkBz3u3Y8ca8Qv8gHpump/pools?page=1",
+ "recorded_at": "2026-12-02T15:53:29Z",
+ "recorded_from": "Coingecko API (demo key, https://api.coingecko.com/api/v3)",
+ "body": {
+  "data": [
+   {
+    "id": "solana_GcoXepuZnchj4WeGZ4fAxTWhRft2yT5DWpVCQgjRuLs2",
+    "type": "pool",
+    "attributes": {
+     "base_token_price_usd": "0.000002045524705",
+     "base_token_price_native_currency": "0.0000000284249767008391",
+     "quote_token_price_usd": "71.962229914358174167786967705103547560159672874",
+     "quote_token_price_native_currency": "1.0",
+     "base_token_price_quote_token": "0.0000000284249767",
+     "quote_token_price_base_token": "35180327.868852",
+     "address": "GcoXepuZnchj4WeGZ4fAxTWhRft2yT5DWpVCQgjRuLs2",
+     "name": "TOY / SOL",
+     "pool_created_at": "2026-12-02T15:46:52Z",
+     "token_price_usd": "0.000002045524705",
+     "fdv_usd": null,
+     "market_cap_usd": null,
+     "price_change_percentage": {
+      "m5": "0",
+      "m15": "0",
+      "m30": "0",
+      "h1": "0",
+      "h6": "0",
+      "h24": "0"
+     },
+     "transactions": {
+      "m5": {
+       "buys": 1,
+       "sells": 1,
+       "buyers": 1,
+       "sellers": 1,
+       "unique_traders": 1
+      },
+      "m15": {
+       "buys": 1,
+       "sells": 1,
+       "buyers": 1,
+       "sellers": 1,
+       "unique_traders": 1
+      },
+      "m30": {
+       "buys": 1,
+       "sells": 1,
+       "buyers": 1,
+       "sellers": 1,
+       "unique_traders": 1
+      },
+      "h1": {
+       "buys": 1,
+       "sells": 1,
+       "buyers": 1,
+       "sellers": 1,
+       "unique_traders": 1
+      },
+      "h6": {
+       "buys": 1,
+       "sells": 1,
+       "buyers": 1,
+       "sellers": 1,
+       "unique_traders": 1
+      },
+      "h24": {
+       "buys": 1,
+       "sells": 1,
+       "buyers": 1,
+       "sellers": 1,
+       "unique_traders": 1
+      }
+     },
+     "volume_usd": {
+      "m5": "71.9621307348",
+      "m15": "71.9621307348",
+      "m30": "71.9621307348",
+      "h1": "71.9621307348",
+      "h6": "71.9621307348",
+      "h24": "71.9621307348"
+     },
+     "reserve_in_usd": "1623.08"
+    },
+    "relationships": {
+     "base_token": {
+      "data": {
+       "id": "solana_GGXcYPgJsv6MdQNx56PUSY1pkBz3u3Y8ca8Qv8gHpump",
+       "type": "token"
+      }
+     },
+     "quote_token": {
+      "data": {
+       "id": "solana_So11111111111111111111111111111111111111112",
+       "type": "token"
+      }
+     },
+     "dex": {
+      "data": {
+       "id": "pump-fun",
+       "type": "dex"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

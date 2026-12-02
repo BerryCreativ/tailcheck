@@ -1,0 +1,57 @@
+{
+ "kind": "rpc",
+ "request": "[\"getAccountInfo\", [\"GGXcYPgJsv6MdQNx56PUSY1pkBz3u3Y8ca8Qv8gHpump\", {\"encoding\": \"jsonParsed\"}]]",
+ "recorded_at": "2026-12-02T15:52:35Z",
+ "recorded_from": "Solana mainnet RPC",
+ "body": {
+  "jsonrpc": "2.0",
+  "result": {
+   "context": {
+    "apiVersion": "4.4.2",
+    "slot": 476625718
+   },
+   "value": {
+    "data": {
+     "parsed": {
+      "info": {
+       "decimals": 6,
+       "extensions": [
+        {
+         "extension": "metadataPointer",
+         "state": {
+          "authority": null,
+          "metadataAddress": "GGXcYPgJsv6MdQNx56PUSY1pkBz3u3Y8ca8Qv8gHpump"
+         }
+        },
+        {
+         "extension": "tokenMetadata",
+         "state": {
+          "additionalMetadata": [],
+          "mint": "GGXcYPgJsv6MdQNx56PUSY1pkBz3u3Y8ca8Qv8gHpump",
+          "name": "Toycoin",
+          "symbol": "TOY",
+          "updateAuthority": null,
+          "uri": "https://j7m.io/metadata/b1f10ed961cc4746.json"
+         }
+        }
+       ],
+       "freezeAuthority": null,
+       "isInitialized": true,
+       "mintAuthority": null,
+       "supply": "1000000000000000"
+      },
+      "type": "mint"
+     },
+     "program": "spl-token-2022",
+     "space": 373
+    },
+    "executable": false,
+    "lamports": 2545080,
+    "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+    "rentEpoch": 18446744073709551615,
+    "space": 373
+   }
+  },
+  "id": 1
+ }
+}

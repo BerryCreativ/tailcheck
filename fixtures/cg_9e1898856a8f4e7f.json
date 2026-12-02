@@ -1,0 +1,38 @@
+{
+ "kind": "cg",
+ "request": "/onchain/networks/solana/pools/GcoXepuZnchj4WeGZ4fAxTWhRft2yT5DWpVCQgjRuLs2/ohlcv/day?limit=30",
+ "recorded_at": "2026-12-02T15:53:35Z",
+ "recorded_from": "Coingecko API (demo key, https://api.coingecko.com/api/v3)",
+ "body": {
+  "data": {
+   "id": "1f07189c-09fa-44be-84b6-989e99424c80",
+   "type": "ohlcv_request_response",
+   "attributes": {
+    "ohlcv_list": [
+     [
+      1796169600,
+      2.0455190743914526e-06,
+      2.0455247045650103e-06,
+      2.0455190743914526e-06,
+      2.0455247045650103e-06,
+      71.96213073475784
+     ]
+    ]
+   }
+  },
+  "meta": {
+   "base": {
+    "name": "Toycoin",
+    "symbol": "TOY",
+    "coingecko_coin_id": null,
+    "address": "GGXcYPgJsv6MdQNx56PUSY1pkBz3u3Y8ca8Qv8gHpump"
+   },
+   "quote": {
+    "name": "Wrapped SOL",
+    "symbol": "SOL",
+    "coingecko_coin_id": "wrapped-solana",
+    "address": "So11111111111111111111111111111111111111112"
+   }
+  }
+ }
+}
