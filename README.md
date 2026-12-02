@@ -22,28 +22,38 @@ python3 -m unittest discover -s tests -v     # tests
 ```
 
 With no `COINGECKO_API_KEY`, TailCheck runs in **mock mode**: it replays real Coingecko and Solana RPC
-responses recorded from the Coingecko API (Demo key) and Solana mainnet on 2026-12-02 (in `fixtures/`, each with its `recorded_at` time and source). The memo says
+responses recorded from the Coingecko API and Solana mainnet (dates in each fixture) (in `fixtures/`, each with its `recorded_at` time and source). The memo says
 "mode mock" and every evidence row says "recorded response", so nothing recorded is passed off as live.
 Mock mode covers the mints in `watchlist.example.txt` (BONK, JUP and TOY, a pool that was minutes old when recorded).
 
 ## Live mode
 
 ```bash
-cp .env.example .env        # then put your key in .env (never commit it)
-# COINGECKO_API_KEY=...      COINGECKO_API_TIER=pro (Analyst/paid) or demo (free Demo key)
+cp .env.example .env        # then put keys in .env or point at chmod 600 files (never commit them)
+# CoinGecko:
+#   COINGECKO_API_KEY_FILE=/path/to/key
+#   COINGECKO_API_TIER=pro          # or analyst (same host/header) or demo
+# Solana RPC (optional; recommended so getTokenLargestAccounts is not rate-limited):
+#   SOLANA_RPC_KEY_FILE=/path/to/helius-key
+#   # builds https://mainnet.helius-rpc.com/?api-key=<key>
+#   # Or set SOLANA_RPC_URL to a full endpoint; that wins if both are set.
 python3 -m tailcheck check <any-solana-mint>
 ```
 
-The key is read only from the environment / `.env` and sent only as the `x-cg-pro-api-key` (or
-`x-cg-demo-api-key`) header to Coingecko. It is never logged or written to reports or fixtures.
-`--mode public` uses Coingecko's keyless GeckoTerminal endpoints (same onchain data, low rate limit).
+CoinGecko keys are read only from the environment, `.env`, or `COINGECKO_API_KEY_FILE` and sent only as the
+`x-cg-pro-api-key` header to `https://pro-api.coingecko.com` (or `x-cg-demo-api-key` to the Demo host).
+A Helius key in `SOLANA_RPC_KEY_FILE` is used only as a query parameter on the RPC URL and is redacted from
+every error message, report and ledger row. Keys are never logged or written to reports or fixtures.
+`--mode public` uses CoinGecko's keyless GeckoTerminal endpoints (same onchain data, low rate limit) and skips
+Analyst-only holder endpoints.
 
 ## What the agent does
 
 ```
 mint ──► token_overview ──► token_security_info ──► solana_mint_account ──► cross-check ──► solana_largest_accounts
           (Coingecko)         (Coingecko)            (Solana RPC)          CG vs chain       (Solana RPC)
-     ──► token_pools ──► pick deepest pool ──► pool_ohlcv_daily ──► pool_recent_trades ──► [top_holders, Analyst key]
+     ──► token_pools ──► pick deepest pool ──► pool_ohlcv_daily ──► pool_recent_trades
+     ──► [top_holders + holders_chart, Analyst/pro key]
      ──► facts + policy flags ──► memo (template or optional LLM) ──► grounding verifier ──► md / json / html
 ```
 
@@ -67,7 +77,8 @@ mint ──► token_overview ──► token_security_info ──► solana_min
 |---|---|
 | `MINT_AUTHORITY` / `FREEZE_AUTHORITY` | authority still set on the mint account onchain |
 | `DATA_MISMATCH` / `SUPPLY_MISMATCH` | Coingecko and Solana mainnet disagree (supply tolerance 0.5%) |
-| `CONCENTRATION` | top-10 holders > 50% |
+| `CONCENTRATION` | top-10 holders > 50% (token info, or Analyst top-holders list) |
+| `TOP_HOLDER` | the single largest holder (Analyst top-holders endpoint) > 20% |
 | `THIN_LIQUIDITY` | deepest pool < $50,000 |
 | `YOUNG_MARKET` | oldest listed pool < 7 days |
 
@@ -82,7 +93,8 @@ Coingecko onchain data (network `solana`) drives every memo:
 | `/onchain/networks/solana/tokens/{mint}/pools` | pool count, deepest pool, pool ages, 24h buys/sells, price change |
 | `/onchain/networks/solana/pools/{pool}/ohlcv/day` | 30-day high/low, latest close vs high |
 | `/onchain/networks/solana/pools/{pool}/trades` | last trades: buy/sell count, largest trade |
-| `/onchain/networks/solana/tokens/{mint}/top_holders` | (Analyst key) holder list |
+| `/onchain/networks/solana/tokens/{mint}/top_holders?holders=40` | (Analyst/pro) top wallets, share, labels. Official path, Solana max 40. |
+| `/onchain/networks/solana/tokens/{mint}/holders_chart?days=30` | (Analyst/pro) 30-day holder-count history. Official path. |
 
 Data is attributed in every output: "Data provided by CoinGecko", "On-chain data provided by GeckoTerminal".
 
@@ -91,13 +103,14 @@ Data is attributed in every output: "Data provided by CoinGecko", "On-chain data
 TailCheck reads Solana mainnet directly over JSON-RPC (read-only):
 `getAccountInfo` (jsonParsed mint: mint authority, freeze authority, supply, decimals, token program incl.
 Token-2022) and `getTokenLargestAccounts` (largest token accounts). These are the ground truth the agent uses to
-verify Coingecko's security data. Set `SOLANA_RPC_URL` to use your own RPC.
+verify Coingecko's security data. Set `SOLANA_RPC_KEY_FILE` to a Helius key file (free plan, 10 requests/sec) or
+`SOLANA_RPC_URL` to any RPC endpoint. The key is redacted from errors and never written to the evidence ledger.
 
 ## Screenshots
 
 _To add before publishing: 2–4 screenshots of the HTML report and watch output in docs/._
 
-Tip: the public Solana RPC rate-limits `getTokenLargestAccounts`; TailCheck records the failure in the ledger and continues. Set `SOLANA_RPC_URL` to any free RPC endpoint for that fact.
+If the public Solana RPC rate-limits `getTokenLargestAccounts`, TailCheck records the failure in the ledger and continues. Point `SOLANA_RPC_KEY_FILE` or `SOLANA_RPC_URL` at a key-backed RPC to include the onchain top-account facts.
 
 ## Project layout
 

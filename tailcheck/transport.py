@@ -73,13 +73,15 @@ class Transport:
         if isinstance(body, dict) and "error" in body:
             status = 502
             msg = body["error"].get("message", "") if isinstance(body["error"], dict) else str(body["error"])
-            body = {"error": msg[:120]}
+            body = {"error": self.s.redact(msg[:120])}
         if self.record and status == 200:
             self._save("rpc", key, body, fetched, "live")
         return status, body, fetched, "live"
 
     # ---------- internals ----------
     def _http(self, method, url, headers, data=None):
+        # Build the request, but never include the URL or headers in returned errors
+        # (the RPC URL may contain an api-key query parameter).
         req = urllib.request.Request(url, data=data, headers=headers, method=method)
         for attempt in range(3):
             try:
@@ -90,15 +92,26 @@ class Transport:
                     time.sleep(3 * (attempt + 1))
                     continue
                 try:
-                    return e.code, json.loads(e.read().decode() or "{}")
+                    raw = e.read().decode() or "{}"
+                    parsed = json.loads(raw)
                 except ValueError:
                     return e.code, {"error": str(e.code)}
+                return e.code, self._redact_obj(parsed)
             except (urllib.error.URLError, TimeoutError, ValueError) as e:
                 if attempt < 2:
                     time.sleep(1.5)
                     continue
                 return 599, {"error": f"network: {type(e).__name__}"}
         return 599, {"error": "retries exhausted"}
+
+    def _redact_obj(self, obj):
+        if isinstance(obj, dict):
+            return {k: self._redact_obj(v) for k, v in obj.items()}
+        if isinstance(obj, list):
+            return [self._redact_obj(v) for v in obj]
+        if isinstance(obj, str):
+            return self.s.redact(obj)
+        return obj
 
     def _save(self, kind, key, body, fetched, source):
         self.dir.mkdir(parents=True, exist_ok=True)

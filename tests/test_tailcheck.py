@@ -16,6 +16,9 @@ BONK = "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
 def mock_settings():
     os.environ.pop("COINGECKO_API_KEY", None)
     os.environ.pop("COINGECKO_API_KEY_FILE", None)
+    os.environ.pop("SOLANA_RPC_KEY_FILE", None)
+    os.environ.pop("SOLANA_RPC_URL", None)
+    os.environ.pop("COINGECKO_API_TIER", None)
     return config.from_env("mock")
 
 

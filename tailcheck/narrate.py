@@ -33,6 +33,18 @@ def template_summary(R) -> list[str]:
     if g("top10_pct"):
         f = g("top10_pct")
         out.append(f"The top 10 holders hold {f.display} of supply [{f.evidence[0]}].")
+    elif g("cg_holders_top10_pct"):
+        f = g("cg_holders_top10_pct")
+        out.append(f"The top 10 wallets hold {f.display} of supply [{f.evidence[0]}].")
+    if g("cg_top1_pct"):
+        f = g("cg_top1_pct")
+        out.append(f"The largest holder holds {f.display} of supply [{f.evidence[0]}].")
+    if g("holders_30d_chg_pct") and g("holders_30d_start") and g("holders_30d_end"):
+        a, b, c = g("holders_30d_start"), g("holders_30d_end"), g("holders_30d_chg_pct")
+        out.append(f"Holder count moved from {a.display} to {b.display} over the 30-day chart, a {c.display} change [{c.evidence[0]}].")
+    if g("chain_top1_pct"):
+        f = g("chain_top1_pct")
+        out.append(f"The largest single token account onchain holds {f.display} of supply [{f.evidence[0]}].")
     if g("d30_from_high"):
         f = g("d30_from_high")
         out.append(f"The latest daily close is {f.display} the period high [{f.evidence[0]}].")

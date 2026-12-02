@@ -1,8 +1,8 @@
 {
  "kind": "cg",
  "request": "/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/info",
- "recorded_at": "2026-12-02T15:51:33Z",
- "recorded_from": "Coingecko API (demo key, https://api.coingecko.com/api/v3)",
+ "recorded_at": "2026-12-02T16:28:41Z",
+ "recorded_from": "Coingecko API (pro key, https://pro-api.coingecko.com/api/v3)",
  "body": {
   "data": {
    "id": "solana_JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
@@ -43,14 +43,14 @@
      "perpetuals-platforms"
     ],
     "holders": {
-     "count": 825166,
+     "count": 825163,
      "distribution_percentage": {
-      "top_10": "64.627",
+      "top_10": "64.6271",
       "11_20": "6.4357",
       "21_40": "5.6548",
-      "rest": "23.2825"
+      "rest": "23.2824"
      },
-     "last_updated": "2026-12-02T15:49:12Z"
+     "last_updated": "2026-12-02T16:28:02Z"
     },
     "mint_authority": "no",
     "freeze_authority": "no",

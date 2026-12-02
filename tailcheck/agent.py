@@ -248,8 +248,45 @@ class Agent:
                 if vols:
                     add("largest_recent_trade", "Largest of those trades", max(vols), usd(max(vols)), [e_tr])
 
-        # 7. Exclusive endpoint when a paid/Analyst key is present
-        if self.s.mode == "live" and self.s.tier == "pro":
+        # 7. Analyst+ holder endpoints (official paths; not on the Demo API)
+        if self.s.uses_analyst_endpoints:
             e_h, hold = T.top_holders(mint)
-            step(f"token_top_holders -> {'ok' if hold else 'unavailable on this key'} [{e_h.id}]")
+            step(f"token_top_holders -> {'ok' if hold else 'unavailable'} [{e_h.id}]")
+            if hold:
+                holders = ((hold.get("data") or {}).get("attributes") or {}).get("holders") or []
+                ranked = []
+                for h in holders:
+                    share = _f(h.get("percentage"))
+                    if share is not None:
+                        ranked.append((share, h))
+                ranked.sort(key=lambda x: -x[0])
+                if ranked:
+                    p1, h1 = ranked[0]
+                    label = h1.get("label") or "unlabeled"
+                    add("cg_top1_pct", "Largest holder share (Coingecko top holders)", p1, pct(p1), [e_h])
+                    add("cg_top1_label", "Largest holder label (Coingecko)", label, str(label), [e_h])
+                    top10 = sum(share for share, _ in ranked[:10])
+                    add("cg_holders_top10_pct", "Share held by top 10 wallets (Coingecko top holders)", top10, pct(top10), [e_h])
+                    if p1 > P.max_top1_holder_pct:
+                        R.flags.append(("TOP_HOLDER", f"The largest holder holds {pct(p1)}, above the {P.max_top1_holder_pct:.0f}% policy line.", [e_h.id]))
+                    if top10 > P.max_top10_holder_pct and not any(c == "CONCENTRATION" for c, _, _ in R.flags):
+                        R.flags.append(("CONCENTRATION", f"Top 10 holders hold {pct(top10)}, above the {P.max_top10_holder_pct:.0f}% policy line.", [e_h.id]))
+
+            e_hc, chart = T.holders_chart(mint)
+            step(f"token_holders_chart -> {'ok' if chart else 'unavailable'} [{e_hc.id}]")
+            if chart:
+                rows = ((chart.get("data") or {}).get("attributes") or {}).get("token_holders_list") or []
+                counts = []
+                for row in rows:
+                    if isinstance(row, (list, tuple)) and len(row) >= 2:
+                        n = _f(row[1])
+                        if n is not None:
+                            counts.append(n)
+                if counts:
+                    first, last = counts[0], counts[-1]
+                    add("holders_30d_start", "Holder count, start of 30-day chart", first, f"{int(first):,}", [e_hc])
+                    add("holders_30d_end", "Holder count, end of 30-day chart", last, f"{int(last):,}", [e_hc])
+                    if first:
+                        chg = (last - first) / first * 100
+                        add("holders_30d_chg_pct", "Holder-count change over the 30-day chart", chg, pct(chg), [e_hc])
         return R

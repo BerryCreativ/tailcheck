@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 WATCH_KEYS_BOOL = ("chain_mint_authority", "chain_freeze_authority", "xcheck_mint_auth", "cg_mint_authority")
-WATCH_KEYS_NUM = ("top_pool_liq", "reserve_usd", "top10_pct", "holders", "vol24_usd", "chain_supply", "price_usd")
+WATCH_KEYS_NUM = ("top_pool_liq", "reserve_usd", "top10_pct", "cg_holders_top10_pct", "cg_top1_pct", "holders", "holders_30d_end", "vol24_usd", "chain_supply", "price_usd", "chain_top1_pct", "chain_top10_acct_pct")
 
 
 def snapshot(R) -> dict:

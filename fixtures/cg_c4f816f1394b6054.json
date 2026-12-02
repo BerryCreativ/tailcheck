@@ -1,11 +1,11 @@
 {
  "kind": "cg",
  "request": "/onchain/networks/solana/pools/C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg/ohlcv/day?limit=30",
- "recorded_at": "2026-12-02T15:52:31Z",
- "recorded_from": "Coingecko API (demo key, https://api.coingecko.com/api/v3)",
+ "recorded_at": "2026-12-02T16:28:49Z",
+ "recorded_from": "Coingecko API (pro key, https://pro-api.coingecko.com/api/v3)",
  "body": {
   "data": {
-   "id": "66b05525-10bf-4de0-ab10-9fa09b8484e8",
+   "id": "ef880d91-7d95-49b6-92f5-b800f9878821",
    "type": "ohlcv_request_response",
    "attributes": {
     "ohlcv_list": [
@@ -14,8 +14,8 @@
       0.2390745679883904,
       0.24579894885379205,
       0.2368229793477203,
-      0.23805365775134288,
-      556090.1691666943
+      0.23832564818507454,
+      556143.3899752634
      ],
      [
       1796083200,

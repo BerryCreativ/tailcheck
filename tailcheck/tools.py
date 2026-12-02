@@ -15,7 +15,7 @@ class Tools:
         status, body, at, src = self.t.cg_get(path)
         ok = status == 200 and isinstance(body, dict) and "data" in body
         ev = self.L.add(tool, "Coingecko API", path, at, src, ok, body if ok else {"status": status},
-                        note or ("" if ok else f"HTTP {status}"))
+                        note or ("" if ok else self.t.s.redact(f"HTTP {status}")))
         return ev, (body if ok else None)
 
     def _rpc(self, tool, method, params):
@@ -23,7 +23,9 @@ class Tools:
         ok = status == 200 and isinstance(body, dict) and "result" in body
         ev = self.L.add(tool, "Solana RPC", f"{method} {params[0]}", at, src, ok,
                         body.get("result") if ok else {"status": status},
-                        "" if ok else f"status {status} {(body or {}).get('error', '') if isinstance(body, dict) else ''}".strip())
+                        "" if ok else self.t.s.redact(
+                            f"status {status} {(body or {}).get('error', '') if isinstance(body, dict) else ''}"
+                        ).strip())
         return ev, (body["result"] if ok else None)
 
     # --- Coingecko onchain ---
@@ -42,8 +44,19 @@ class Tools:
     def pool_trades(self, pool):
         return self._cg("pool_recent_trades", f"/onchain/networks/{NET}/pools/{pool}/trades")
 
-    def top_holders(self, mint):
-        return self._cg("token_top_holders", f"/onchain/networks/{NET}/tokens/{mint}/top_holders")
+    def top_holders(self, mint, holders=40):
+        # Official path: GET /onchain/networks/{network}/tokens/{address}/top_holders
+        # Analyst+ only. Solana max `holders` is 40 (default 10).
+        # Docs: https://docs.coingecko.com/reference/top-token-holders-token-address
+        return self._cg("token_top_holders",
+                        f"/onchain/networks/{NET}/tokens/{mint}/top_holders?holders={holders}")
+
+    def holders_chart(self, mint, days=30):
+        # Official path: GET /onchain/networks/{network}/tokens/{token_address}/holders_chart
+        # Analyst+ only. `days` is one of 7, 30, max (default 7).
+        # Docs: https://docs.coingecko.com/reference/token-holders-chart-token-address
+        return self._cg("token_holders_chart",
+                        f"/onchain/networks/{NET}/tokens/{mint}/holders_chart?days={days}")
 
     # --- Solana mainnet ---
     def mint_account(self, mint):
